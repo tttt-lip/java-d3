@@ -101,7 +101,7 @@ Il numero cresce linearmente con il numero di chiamate.
 
 ### MISSIONE 2 — Il Singleton crea istanze multiple con thread concorrenti
 
-**Sintomo:** Cento thread chiamano `BankConfiguration.getInstance()`
+**NON SI VERIFICA - Sintomo:** Cento thread chiamano `BankConfiguration.getInstance()`
 contemporaneamente. Raccogliendo gli `identityHashCode()` delle istanze
 restituite, si scopre che **non sono tutti uguali**: il Singleton ha creato
 più di un'istanza, violando la propria garanzia di unicità.
