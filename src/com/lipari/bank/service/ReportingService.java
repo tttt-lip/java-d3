@@ -23,12 +23,15 @@ public class ReportingService {
      * Conta le transazioni di un dato tipo su tutti i conti forniti.
      */
     public long countTransactionsByType(List<Account> accounts, TransactionType type) {
+        List<Transaction> debugLogLocal = new ArrayList<>();
         accounts.stream()
                 .flatMap(a -> a.getTransactions().stream())
-                .peek(debugLog::add)
+                .peek(debugLogLocal::add)
                 .forEach(t -> { /* terminal op */ });
 
-        return debugLog.stream()
+        debugLog.addAll(debugLogLocal);
+
+        return debugLogLocal.stream()
                 .filter(t -> t.type() == type)
                 .count();
     }
