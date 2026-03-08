@@ -16,7 +16,7 @@ public record WithdrawCommand(BigDecimal amount) implements BankCommand {
     }
 
     @Override
-    public void execute(Account account) {
+    public synchronized void execute(Account account) {
         account.withdraw(amount);
     }
 
